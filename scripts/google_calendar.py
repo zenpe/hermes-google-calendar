@@ -119,6 +119,18 @@ def create_event(args: argparse.Namespace) -> None:
     print(json.dumps({"status": "created", **normalize(result)}, ensure_ascii=False, indent=2))
 
 
+def delete_event(args: argparse.Namespace) -> None:
+    service().events().delete(
+        calendarId=args.calendar,
+        eventId=args.event_id,
+    ).execute()
+    print(json.dumps({
+        "status": "deleted",
+        "event_id": args.event_id,
+        "calendar": args.calendar,
+    }, ensure_ascii=False, indent=2))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -137,6 +149,10 @@ def main() -> int:
     creating.add_argument("--description", default="")
     creating.add_argument("--calendar", default="primary")
     creating.set_defaults(func=create_event)
+    deleting = sub.add_parser("delete")
+    deleting.add_argument("event_id")
+    deleting.add_argument("--calendar", default="primary")
+    deleting.set_defaults(func=delete_event)
     args = parser.parse_args()
     if args.command == "list" and args.range == "today":
         today = datetime.now(TZ).replace(hour=0, minute=0, second=0, microsecond=0)
