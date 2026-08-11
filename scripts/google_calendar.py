@@ -131,6 +131,28 @@ def delete_event(args: argparse.Namespace) -> None:
     }, ensure_ascii=False, indent=2))
 
 
+def update_event(args: argparse.Namespace) -> None:
+    changes = {}
+    if args.summary is not None:
+        changes["summary"] = args.summary
+    if args.start is not None:
+        changes["start"] = {"dateTime": iso(parse_time(args.start)), "timeZone": "Asia/Shanghai"}
+    if args.end is not None:
+        changes["end"] = {"dateTime": iso(parse_time(args.end)), "timeZone": "Asia/Shanghai"}
+    if args.location is not None:
+        changes["location"] = args.location
+    if args.description is not None:
+        changes["description"] = args.description
+    if not changes:
+        raise ValueError("至少提供一个要修改的字段")
+    result = service().events().patch(
+        calendarId=args.calendar,
+        eventId=args.event_id,
+        body=changes,
+    ).execute()
+    print(json.dumps({"status": "updated", **normalize(result)}, ensure_ascii=False, indent=2))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -153,6 +175,15 @@ def main() -> int:
     deleting.add_argument("event_id")
     deleting.add_argument("--calendar", default="primary")
     deleting.set_defaults(func=delete_event)
+    updating = sub.add_parser("update")
+    updating.add_argument("event_id")
+    updating.add_argument("--summary")
+    updating.add_argument("--start")
+    updating.add_argument("--end")
+    updating.add_argument("--location")
+    updating.add_argument("--description")
+    updating.add_argument("--calendar", default="primary")
+    updating.set_defaults(func=update_event)
     args = parser.parse_args()
     if args.command == "list" and args.range == "today":
         today = datetime.now(TZ).replace(hour=0, minute=0, second=0, microsecond=0)

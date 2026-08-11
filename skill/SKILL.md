@@ -32,7 +32,7 @@ Token automatically. Timezone is `Asia/Shanghai`; calendar is `primary`.
 - Query a range: `python3 $HERMES_HOME/scripts/google_calendar.py list --start ISO --end ISO`
 - Create: only after showing a complete preview and receiving explicit confirmation.
 - Delete: `python3 $HERMES_HOME/scripts/google_calendar.py delete EVENT_ID`; identify the exact event first and require explicit confirmation.
-- Update: identify the exact event first and require explicit confirmation. An update subcommand is not yet exposed by the shared CLI; do not fall back to heredoc scripts.
+- Update: `python3 $HERMES_HOME/scripts/google_calendar.py update EVENT_ID --start ISO --end ISO`; identify the exact event first and require explicit confirmation.
 
 For a create preview, show summary, Beijing start/end, calendar, location, and
 attendees if applicable. Never expose OAuth tokens or client secrets.
