@@ -1,0 +1,9 @@
+[project]
+name = "hermes-google-calendar"
+version = "0.1.0"
+description = "Portable Google Calendar integration for Hermes Agent"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest", "pyyaml"]

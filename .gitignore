@@ -1,0 +1,6 @@
+google_token.json
+google_client_secret.json
+state/
+__pycache__/
+.pytest_cache/
+*.pyc
